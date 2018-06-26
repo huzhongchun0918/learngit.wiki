@@ -1,11 +1,20 @@
-# 应用目录结构   
-
+## 应用目录结构 
+### provider应用目录结构    
+provider-app-name   
+&ensp;&ensp;&ensp;--config/(业务相关配置,比如日志配置文件)   
+&ensp;&ensp;&ensp;--provider/(provider发布服务配置)   
+&ensp;&ensp;&ensp;--server/(业务逻辑实现目录)   
+&ensp;&ensp;&ensp;Bootstarp.php(provider的启动文件,用于标识provider应用的位置,可以在里面加载除应用目录下其他目录的文件)   
+### consumer应用目录结构   
+consumer-app-name   
+&ensp;&ensp;&ensp;--config/(业务相关配置,比如日志配置文件)   
+&ensp;&ensp;&ensp;--consumer/(consumer发布服务配置)  
+&ensp;&ensp;&ensp;--server/(业务逻辑实现目录)   
 
 接下来用一个简单的例子来说明怎么使用dubbo-php-framework，有三种调用方式：   
 * **php调用php**  
 * **php调用java(dubbo)**  
 * **java(dubbo)调用php**   
-php相关的实现在框架demo目录下   
 
 ## 全局配置：dubbo-php-framework/config/global/conf/fsof.ini  
 ` [fsof_container_setting]`   
@@ -72,7 +81,7 @@ php相关的实现在框架demo目录下
 `com.fenqile.example.DemoService[service] = DemoServiceImpl`  
 `com.fenqile.example.DemoService[version] = 1.0.0`  
 `com.fenqile.example.DemoService[group] = default`  
-### dubbo-php-framework/config/app/conf/dev/provider/demo-provider.deploy    
+**dubbo-php-framework/config/app/conf/dev/provider/demo-provider.deploy **      
 `[server]`  
 `; port`  
 `listen[] = 10000`  
@@ -83,7 +92,7 @@ php相关的实现在框架demo目录下
 `;swoole log path`  
 `swoole_log_path = '/var/fsof/provider/example_swoole.log'`  
 
-`; point to app root path's bootstrap.php`  
+`; point to app root path's Bootstrap.php`  
 `root = '/root/fsof_php_core/dubbo-php-framework/demo/demo-provider/BootStrap.php'`  
 
 `[setting]`  
@@ -95,6 +104,19 @@ php相关的实现在框架demo目录下
 
 `;max_request`  
 `max_request = 1`  
+**demo-provider/config/log4php.xml**   
+`<configuration xmlns="http://logging.apache.org/log4php/">`   
+    `<appender name="myAppender" class="LoggerAppenderFile">`   
+        `<param name="file" value="/tmp/provider.log" />`   
+        `<layout class="LoggerLayoutPattern">`   
+            `<param name="conversionPattern" value="[%date{Y-m-d H:i:s,u}][%level][%logger][%line] %message%newline" />`  
+        `</layout>`  
+    `</appender>`  
+    `<root>`  
+        `<level value="INFO" />`  
+        `<appender_ref ref="myAppender" />`  
+    `</root>`  
+`</configuration> `  
 ### Start service provider  
 $php dubbo-php-framework/bin/app_admin.php demo-provider start  
 或  
@@ -127,6 +149,19 @@ $php dubbo-php-framework/bin/app_admin.php demo-provider restart
 
 `com.fenqile.example.DemoService[group] = *`  
 `com.fenqile.example.DemoService[version] = 1.0.0`  
+**demo-consumer/config/log4php.xml**   
+`<configuration xmlns="http://logging.apache.org/log4php/">`   
+    `<appender name="myAppender" class="LoggerAppenderFile">`   
+        `<param name="file" value="/tmp/consumer.log" />`   
+        `<layout class="LoggerLayoutPattern">`   
+            `<param name="conversionPattern" value="[%date{Y-m-d H:i:s,u}][%level][%logger][%line] %message%newline" />`  
+        `</layout>`  
+    `</appender>`  
+    `<root>`  
+        `<level value="INFO" />`  
+        `<appender_ref ref="myAppender" />`  
+    `</root>`  
+`</configuration> `  
 ### Run agent   
 $sh dubbo-php-framework/agent/src/c/release/start_agent_server.sh   
 ### Run service consumer  
@@ -143,7 +178,6 @@ $php demo-consumer/server/Consumer.php
 **Implement service provider**  
 `package com.alibaba.dubbo.demo.provider;`  
 `import com.alibaba.dubbo.demo.DemoService;`  
-
 `public class DemoServiceImpl implements DemoService {`  
     `public String sayHello(String name) {`  
         `return "Hello " + name;`  
@@ -163,7 +197,6 @@ $php demo-consumer/server/Consumer.php
 `</beans>`  
 ### Start service provider
 `import org.springframework.context.support.ClassPathXmlApplicationContext;`  
-
 `public class Provider {`  
     `public static void main(String[] args) throws Exception {`  
         `ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext(`  
@@ -200,7 +233,20 @@ $php demo-consumer/server/Consumer.php
 `[consumer_services]`  
 
 `com.alibaba.dubbo.demo.DemoService[group] = *`  
-`com.alibaba.dubbo.demo.DemoService[version] = 1.0.0` 
+`com.alibaba.dubbo.demo.DemoService[version] = 1.0.0`  
+**demo-consumer/config/log4php.xml**   
+`<configuration xmlns="http://logging.apache.org/log4php/">`   
+    `<appender name="myAppender" class="LoggerAppenderFile">`   
+        `<param name="file" value="/tmp/consumer.log" />`     
+        `<layout class="LoggerLayoutPattern">`   
+            `<param name="conversionPattern" value="[%date{Y-m-d H:i:s,u}][%level][%logger][%line] %message%newline" />`  
+        `</layout>`  
+    `</appender>`  
+    `<root>`  
+        `<level value="INFO" />`  
+        `<appender_ref ref="myAppender" />`  
+    `</root>`  
+`</configuration> `  
 ### Run agent   
 $sh dubbo-php-framework/agent/src/c/release/start_agent_server.sh
 ### Run service consumer  
@@ -235,7 +281,7 @@ $php demo-consumer/server/Consumer.php
 `com.fenqile.example.DemoService[service] = DemoServiceImpl`  
 `com.fenqile.example.DemoService[version] = 1.0.0`  
 `com.fenqile.example.DemoService[group] = default`  
-### dubbo-php-framework/config/app/conf/dev/provider/demo-provider.deploy    
+**dubbo-php-framework/config/app/conf/dev/provider/demo-provider.deploy**     
 `[server]`  
 `; port`  
 `listen[] = 10000`  
@@ -258,13 +304,25 @@ $php demo-consumer/server/Consumer.php
 
 `;max_request`  
 `max_request = 1`  
+**demo-provider/config/log4php.xml**   
+`<configuration xmlns="http://logging.apache.org/log4php/">`   
+    `<appender name="myAppender" class="LoggerAppenderFile">`   
+        `<param name="file" value="/tmp/provider.log" />`   
+        `<layout class="LoggerLayoutPattern">`   
+            `<param name="conversionPattern" value="[%date{Y-m-d H:i:s,u}][%level][%logger][%line] %message%newline" />`  
+        `</layout>`  
+    `</appender>`  
+    `<root>`  
+        `<level value="INFO" />`  
+        `<appender_ref ref="myAppender" />`  
+    `</root>`  
+`</configuration> `  
 ### Start service provider  
 $php dubbo-php-framework/bin/app_admin.php demo-provider start  
 或  
 $php dubbo-php-framework/bin/app_admin.php demo-provider restart 
 
-### Implement service consumer  
- 
+
 ### Configure service consumer  
 `<?xml version="1.0" encoding="UTF-8"?>`  
 `<beans xmlns="http://www.springframework.org/schema/beans"`  
@@ -283,12 +341,9 @@ $php dubbo-php-framework/bin/app_admin.php demo-provider restart
         `ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext(`  
                 `new String[]{"META-INF/spring/dubbo-demo-consumer.xml"});`  
         `context.start();`  
-        `// obtain proxy object for remote invocation`  
         `GenericService demoService = (GenericService) context.getBean("demoService");`  
-        `// execute remote invocation`  
         `Object hello = demoService .$invoke("sayHello", new String[] {
                 "java.lang.String" }, new Object[] { "zhangsan" });`  
-        `// show the result`  
         `System.out.println(hello);`  
     `}`
 `}`
