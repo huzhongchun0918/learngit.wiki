@@ -20,35 +20,25 @@ consumer-app-name
 ` [fsof_container_setting]`   
 `;php path`  
 `php = '/usr/bin/php'`  
-
 `;app's user`  
 `user = root`  
-
 `[fsof_setting]`  
 `;machine enviroment:[dev|pre|gray|pro]`  
 `environment = dev`  
-
 `;in p2p mode, provider not register to registry`  
 `p2p_mode = false`  
-
 `;zookeeper log switch: 0.close; 1.error; 2.warn; 3.info; 4.debug`  
 `zklog_level = 0`  
-
 `;zookeepr log path`  
 `zklog_path = '/var/fsof/provider/zookeeper.log'`  
-
 `;zookeeper url list`  
 `zk_url_list = http://127.0.0.1:2181`  
-
 `;provider overload mode switch`  
 `overload_mode = true`  
-
 `;if request wait more than waiting_time before processed, we will lost this quest, unit is micro-second `  
 `waiting_time = 2000`  
-
 `;if overload_number requests trigger overload rule continuous, we will open loss request mode`  
 `overload_number = 5`  
-
 `;how many quest is lost before lost mode is close `  
 `loss_number = 20`  
     
@@ -68,42 +58,39 @@ consumer-app-name
         `return "Hello $name";`  
 	`}`  
 `}`  
+
 **demo-provider/Bootstrap.php**  
 `<?php`  
+
 ### Configure service provider 
 **demo-provider/provider/demo-provider.provider**   
 `[service_properties]`  
 `owner = author`  
 `version = 1.0.0`  
 `group = default`  
-
 `[service_providers]`  
 `com.fenqile.example.DemoService[service] = DemoServiceImpl`  
 `com.fenqile.example.DemoService[version] = 1.0.0`  
 `com.fenqile.example.DemoService[group] = default`  
+
 **dubbo-php-framework/config/app/conf/dev/provider/demo-provider.deploy **      
 `[server]`  
 `; port`  
 `listen[] = 10000`  
-
 `;app log config file path`  
 `log_cfg_file_path = '/root/fsof_php_core/dubbo-php-framework/demo/demo-provider/config/log4php.xml'`  
-
 `;swoole log path`  
 `swoole_log_path = '/var/fsof/provider/example_swoole.log'`  
-
 `; point to app root path's Bootstrap.php`  
 `root = '/root/fsof_php_core/dubbo-php-framework/demo/demo-provider/BootStrap.php'`  
-
 `[setting]`  
 `; worker num`  
 `worker_num = 2`  
-
 `; daemonize`  
 `daemonize = true`  
-
 `;max_request`  
-`max_request = 1`  
+`max_request = 1`   
+
 **demo-provider/config/log4php.xml**   
 `<configuration xmlns="http://logging.apache.org/log4php/">`   
     `<appender name="myAppender" class="LoggerAppenderFile">`   
@@ -140,15 +127,15 @@ $php dubbo-php-framework/bin/app_admin.php demo-provider restart
 `$proxy = FSOFApi::newProxy($service, 3);`  
 `$ret = $proxy->invoke("sayHello","zhangsan");`  
 `echo "ret:$ret".PHP_EOL;`  
+
 ### Configure service consumer  
 **demo-consumer/consumer/demo-consumer.consumer**   
 `[consumer_config]`  
 `p2p_mode = false`  
-
 `[consumer_services]`  
-
 `com.fenqile.example.DemoService[group] = *`  
-`com.fenqile.example.DemoService[version] = 1.0.0`  
+`com.fenqile.example.DemoService[version] = 1.0.0`   
+
 **demo-consumer/config/log4php.xml**   
 `<configuration xmlns="http://logging.apache.org/log4php/">`   
     `<appender name="myAppender" class="LoggerAppenderFile">`   
@@ -225,15 +212,15 @@ $php demo-consumer/server/Consumer.php
 `$proxy = FSOFApi::newProxy($service, 3);`  
 `$ret = $proxy->invoke("sayHello","zhangsan");`  
 `echo "ret:$ret".PHP_EOL;`  
+
 ### Configure service consumer  
 **demo-consumer/consumer/demo-consumer.consumer**   
 `[consumer_config]`  
 `p2p_mode = false`  
-
 `[consumer_services]`  
-
 `com.alibaba.dubbo.demo.DemoService[group] = *`  
 `com.alibaba.dubbo.demo.DemoService[version] = 1.0.0`  
+
 **demo-consumer/config/log4php.xml**   
 `<configuration xmlns="http://logging.apache.org/log4php/">`   
     `<appender name="myAppender" class="LoggerAppenderFile">`   
@@ -285,25 +272,20 @@ $php demo-consumer/server/Consumer.php
 `[server]`  
 `; port`  
 `listen[] = 10000`  
-
 `;app log config file path`  
 `log_cfg_file_path = '/root/fsof_php_core/dubbo-php-framework/demo/demo-provider/config/log4php.xml'`  
-
 `;swoole log path`  
 `swoole_log_path = '/var/fsof/provider/example_swoole.log'`  
-
 `; point to app root path's bootstrap.php`  
 `root = '/root/fsof_php_core/dubbo-php-framework/demo/demo-provider/BootStrap.php'`  
-
 `[setting]`  
 `; worker num`  
 `worker_num = 2`  
-
 `; daemonize`  
 `daemonize = true`  
-
 `;max_request`  
 `max_request = 1`  
+
 **demo-provider/config/log4php.xml**   
 `<configuration xmlns="http://logging.apache.org/log4php/">`   
     `<appender name="myAppender" class="LoggerAppenderFile">`   
