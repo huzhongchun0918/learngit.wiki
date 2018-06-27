@@ -37,28 +37,31 @@ consumer-app-name
 `overload_mode = true`  
 `;if request wait more than waiting_time before processed, we will lost this quest, unit is micro-second `  
 `waiting_time = 2000`  
-`;if overload_number requests trigger overload rule continuous, we will open loss request mode`  
-`overload_number = 5`  
-`;how many quest is lost before lost mode is close `  
-`loss_number = 20`  
+``` java 
+;if overload_number requests trigger overload rule continuous, we will open loss request mode  
+overload_number = 5 
+;how many quest is lost before lost mode is close  
+loss_number = 20
+```     
     
 ## 1.php调用php   
 ### Implement service provider
-**demo-provider/server/DemoServiceImpl.php**    
-`<?php`  
-`require_once('log4php/Logger.php');`  
-`Logger::configure(dirname(dirname(__FILE__)).'/config/log4php.xml');`  
-`date_default_timezone_set('PRC');`  
+**demo-provider/server/DemoServiceImpl.php**  
+``` php
+<?php 
+require_once('log4php/Logger.php');  
+Logger::configure(dirname(dirname(__FILE__)).'/config/log4php.xml');  
+date_default_timezone_set('PRC');  
 
-`class DemoServiceImpl`  
-`{`  
-	`public function sayHello($name)`  
-	`{`  
-        `\Logger::getLogger(__CLASS__)->info("Hello $name");`  
-        `return "Hello $name";`  
-	`}`  
-`}`  
-
+class DemoServiceImpl  
+{  
+	public function sayHello($name)  
+	{  
+        \Logger::getLogger(__CLASS__)->info("Hello $name"); 
+        return "Hello $name";`  
+	}  
+} 
+```
 **demo-provider/Bootstrap.php**  
 `<?php`  
 
